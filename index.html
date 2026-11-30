@@ -3,8 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Browse and copy reusable UI components.">
-    <title>Component Library | Base</title>
+    <meta name="description" content="Explore Base, a reusable HTML, CSS and vanilla JavaScript UI component library. Preview components, inspect their source and copy code into your projects.">
+    <title>Base UI - HTML, CSS & JavaScript Component Library</title>
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Page sharing metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Base UI">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="Base UI - HTML, CSS & JavaScript Component Library">
+    <meta property="og:description" content="Preview reusable buttons, cards, accordions, modals and carousels. Inspect HTML, CSS and vanilla JavaScript, then copy examples into your projects.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Base UI - Reusable UI Component Library">
+    <meta name="twitter:description" content="Explore, preview and copy reusable HTML, CSS and vanilla JavaScript components for your next project.">
+
+    <!-- Project icon -->
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
+
+    <!-- Describe the component library without requiring a deployment URL. -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Base UI",
+        "description": "A reusable HTML, CSS and vanilla JavaScript UI component library with a dashboard for previewing components, inspecting source and copying examples.",
+        "codeRepository": "https://github.com/hackdanismo/base",
+        "programmingLanguage": ["HTML", "CSS", "JavaScript"],
+        "runtimePlatform": "Web browser",
+        "license": "https://opensource.org/licenses/MIT",
+        "inLanguage": "en",
+        "keywords": ["UI components", "component library", "HTML", "CSS", "vanilla JavaScript"]
+    }
+    </script>
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="dist/styles.min.css">
@@ -13,6 +43,7 @@
     <script src="dist/scripts.min.js" defer></script>
 </head>
 <body class="dashboard-body">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="dashboard">
         <!-- Persistent navigation sidebar. -->
         <aside class="dashboard-sidebar" id="component-navigation" aria-label="Component navigation">
@@ -30,7 +61,7 @@
                 <a href="#accordions">Accordions</a>
                 <a href="#carousels">Carousels</a>
             </nav>
-            <div class="dashboard-sidebar-footer">HTML · CSS · JavaScript</div>
+            <div class="dashboard-sidebar-footer">HTML . CSS . JavaScript <span class="js-library-version"></span></div>
         </aside>
 
         <div class="dashboard-main-shell" id="top">
@@ -40,7 +71,7 @@
                 <span class="dashboard-topbar-tag">Vanilla JS</span>
             </header>
 
-            <main class="dashboard-content">
+            <main class="dashboard-content" id="main-content" tabindex="-1">
                 <div class="dashboard-intro">
                     <span class="dashboard-eyebrow">DESIGN SYSTEM</span>
                     <h1>Components</h1>
@@ -48,7 +79,7 @@
                 </div>
 
                 <!-- Each component uses the same shell; content inside .js-preview is the copyable HTML. -->
-                <section class="component-section js-component" id="buttons" data-css="styles/components/button/theme.css|styles/components/button/button.css">
+                <section class="component-section js-component" id="buttons" data-css="styles/components/button/button.css">
                     <div class="component-heading"><div><h2>Buttons</h2><p>Primary actions, secondary actions and button variants.</p></div><span class="component-type">Actions</span></div>
                     <div class="component-showcase">
                         <div class="component-preview js-preview">
@@ -64,7 +95,7 @@
                     </div>
                 </section>
 
-                <section class="component-section js-component" id="links" data-css="styles/components/link/theme.css|styles/components/link/link.css">
+                <section class="component-section js-component" id="links" data-css="styles/components/link/link.css">
                     <div class="component-heading"><div><h2>Links</h2><p>Text links and hover treatments.</p></div><span class="component-type">Navigation</span></div>
                     <div class="component-showcase"><div class="component-preview js-preview">
                         <a href="#links" class="link">Link example</a>
@@ -72,7 +103,7 @@
                     </div></div>
                 </section>
 
-                <section class="component-section js-component" id="cards" data-css="styles/components/card/theme.css|styles/components/card/card.css|styles/components/card-container/theme.css|styles/components/card-container/card-container.css">
+                <section class="component-section js-component" id="cards" data-css="styles/components/card/card.css|styles/components/card-container/card-container.css">
                     <div class="component-heading"><div><h2>Cards</h2><p>Simple content cards in a responsive layout.</p></div><span class="component-type">Content</span></div>
                     <div class="component-showcase"><div class="component-preview js-preview">
                         <div class="card-container">
@@ -83,13 +114,13 @@
                     </div></div>
                 </section>
 
-                <section class="component-section js-component" id="image-cards" data-css="styles/components/card/theme.css|styles/components/card/card.css|styles/components/card-container/theme.css|styles/components/card-container/card-container.css|styles/components/button/theme.css|styles/components/button/button.css">
+                <section class="component-section js-component" id="image-cards" data-css="styles/components/card/card.css|styles/components/card-container/card-container.css|styles/components/button/button.css">
                     <div class="component-heading"><div><h2>Image cards</h2><p>Cards with images, links and calls to action.</p></div><span class="component-type">Content</span></div>
                     <div class="component-showcase"><div class="component-preview js-preview">
                         <div class="card-container">
-                            <a href="#image-cards"><div class="card"><img class="card-image" src="https://picsum.photos/200" alt="Example photograph"><div class="card-content"><div class="flow"><p>This is a card.</p><p>This is a card.</p><p>This is a card.</p><p>This is a card.</p></div></div></div></a>
-                            <div class="card"><img class="card-image" src="https://picsum.photos/200" alt="Example photograph"><div class="card-content"><div class="flow">This is a second card. <a href="#image-cards">Link example</a>.</div><div class="card-cta"><a href="#image-cards" class="button button--pill u-full-width">Read more</a></div></div></div>
-                            <div class="card"><img class="card-image" src="https://picsum.photos/200" alt="Example photograph"><div class="card-content"><div class="flow">This is a third card.</div><div class="card-cta u-flex-right"><a href="#image-cards" class="button button--pill">Read more</a><a href="#image-cards" class="button button--pill">Read more</a></div></div></div>
+                            <a href="#image-cards"><div class="card"><picture><source type="image/avif" srcset="assets/images/mountain-card-200.avif 200w, assets/images/mountain-card-400.avif 400w" sizes="(max-width: 700px) 90vw, 30vw"><source type="image/webp" srcset="assets/images/mountain-card-200.webp 200w, assets/images/mountain-card-400.webp 400w" sizes="(max-width: 700px) 90vw, 30vw"><img class="card-image" src="assets/images/mountain-card.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Winding road beneath misty green mountains"></picture><div class="card-content"><div class="flow"><p>This is a card.</p><p>This is a card.</p><p>This is a card.</p><p>This is a card.</p></div></div></div></a>
+                            <div class="card"><picture><source type="image/avif" srcset="assets/images/mountain-card-200.avif 200w, assets/images/mountain-card-400.avif 400w" sizes="(max-width: 700px) 90vw, 30vw"><source type="image/webp" srcset="assets/images/mountain-card-200.webp 200w, assets/images/mountain-card-400.webp 400w" sizes="(max-width: 700px) 90vw, 30vw"><img class="card-image" src="assets/images/mountain-card.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Winding road beneath misty green mountains"></picture><div class="card-content"><div class="flow">This is a second card. <a href="#image-cards">Link example</a>.</div><div class="card-cta"><a href="#image-cards" class="button button--pill u-full-width">Explore image cards</a></div></div></div>
+                            <div class="card"><picture><source type="image/avif" srcset="assets/images/mountain-card-200.avif 200w, assets/images/mountain-card-400.avif 400w" sizes="(max-width: 700px) 90vw, 30vw"><source type="image/webp" srcset="assets/images/mountain-card-200.webp 200w, assets/images/mountain-card-400.webp 400w" sizes="(max-width: 700px) 90vw, 30vw"><img class="card-image" src="assets/images/mountain-card.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Winding road beneath misty green mountains"></picture><div class="card-content"><div class="flow">This is a third card.</div><div class="card-cta u-flex-right"><a href="#images" class="button button--pill">View image examples</a><a href="#carousels" class="button button--pill">Browse carousel examples</a></div></div></div>
                         </div>
                     </div></div>
                 </section>
@@ -101,7 +132,7 @@
                     </div></div>
                 </section>
 
-                <section class="component-section js-component" id="lists" data-css="styles/components/list/theme.css|styles/components/list/list.css">
+                <section class="component-section js-component" id="lists" data-css="styles/components/list/list.css">
                     <div class="component-heading"><div><h2>Lists</h2><p>Standard unordered lists.</p></div><span class="component-type">Content</span></div>
                     <div class="component-showcase"><div class="component-preview js-preview">
                         <ul><li>List item one.</li><li>List item two.</li><li>List item three.</li><li>List item four.</li></ul>
@@ -111,11 +142,11 @@
                 <section class="component-section js-component" id="images" data-css="styles/base.css">
                     <div class="component-heading"><div><h2>Images</h2><p>A simple responsive image example.</p></div><span class="component-type">Media</span></div>
                     <div class="component-showcase"><div class="component-preview js-preview">
-                        <img loading="lazy" src="https://picsum.photos/200/300" width="200" height="300" alt="Example image">
+                        <picture><source type="image/avif" srcset="assets/images/waterfall-portrait-200.avif 200w, assets/images/waterfall-portrait-400.avif 400w" sizes="200px"><source type="image/webp" srcset="assets/images/waterfall-portrait-200.webp 200w, assets/images/waterfall-portrait-400.webp 400w" sizes="200px"><img loading="lazy" src="assets/images/waterfall-portrait.jpg" width="200" height="300" decoding="async" alt="Waterfall cascading into a forested valley"></picture>
                     </div></div>
                 </section>
 
-                <section class="component-section js-component" id="modals" data-css="styles/components/modal/theme.css|styles/components/modal/modal.css" data-js="scripts/components/modal/modal.js">
+                <section class="component-section js-component" id="modals" data-css="styles/components/modal/modal.css" data-js="scripts/components/modal/modal.js">
                     <div class="component-heading"><div><h2>Modal</h2><p>Native dialog opened with a trigger button.</p></div><span class="component-type">Overlay</span></div>
                     <div class="component-showcase"><div class="component-preview js-preview">
                         <button type="button" class="button button--pill js-open-modal">Open modal</button>
@@ -123,7 +154,7 @@
                     </div></div>
                 </section>
 
-                <section class="component-section js-component" id="accordions" data-css="styles/components/accordion/theme.css|styles/components/accordion/accordion.css" data-js="scripts/components/accordion/accordion.js">
+                <section class="component-section js-component" id="accordions" data-css="styles/components/accordion/accordion.css" data-js="scripts/components/accordion/accordion.js">
                     <div class="component-heading"><div><h2>Accordion</h2><p>Expandable panels that reveal additional content.</p></div><span class="component-type">Disclosure</span></div>
                     <div class="component-showcase"><div class="component-preview js-preview">
                         <div class="accordion js-accordion">
@@ -137,11 +168,11 @@
                 <section class="component-section js-component" id="carousels" data-css="styles/components/carousel/carousel.css" data-js="scripts/components/carousel/carousel.js">
                     <div class="component-heading"><div><h2>Carousel</h2><p>Image slideshow with pagination and navigation.</p></div><span class="component-type">Media</span></div>
                     <div class="component-showcase"><div class="component-preview js-preview">
-                        <div class="carousel js-carousel"><div class="carousel-slides js-carousel-slides">
-                            <div class="carousel-slide js-carousel-slide"><img src="https://picsum.photos/id/1018/1600/800" alt="Landscape with mountains and water"></div>
-                            <div class="carousel-slide js-carousel-slide"><img src="https://picsum.photos/id/1025/1600/800" alt="Dog portrait"></div>
-                            <div class="carousel-slide js-carousel-slide"><img src="https://picsum.photos/id/1039/1600/800" alt="Nature landscape"></div>
-                            <div class="carousel-slide js-carousel-slide"><img src="https://picsum.photos/id/1043/1600/800" alt="Scenic landscape"></div>
+                        <div class="carousel js-carousel" role="region" aria-roledescription="carousel" aria-label="Example photographs"><button class="button js-carousel-pause" type="button">Pause slideshow</button><div class="carousel-slides js-carousel-slides">
+                            <div class="carousel-slide js-carousel-slide"><picture><source type="image/avif" srcset="assets/images/misty-mountains-400.avif 400w, assets/images/misty-mountains-800.avif 800w, assets/images/misty-mountains-1600.avif 1600w" sizes="(max-width: 900px) 90vw, 70vw"><source type="image/webp" srcset="assets/images/misty-mountains-400.webp 400w, assets/images/misty-mountains-800.webp 800w, assets/images/misty-mountains-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 70vw"><img src="assets/images/misty-mountains.jpg" width="1600" height="800" loading="lazy" decoding="async" alt="Winding road beneath misty green mountains"></picture></div>
+                            <div class="carousel-slide js-carousel-slide"><picture><source type="image/avif" srcset="assets/images/dog-400.avif 400w, assets/images/dog-800.avif 800w, assets/images/dog-1600.avif 1600w" sizes="(max-width: 900px) 90vw, 70vw"><source type="image/webp" srcset="assets/images/dog-400.webp 400w, assets/images/dog-800.webp 800w, assets/images/dog-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 70vw"><img src="assets/images/dog.jpg" width="1600" height="800" loading="lazy" decoding="async" alt="Pug wrapped in a blanket"></picture></div>
+                            <div class="carousel-slide js-carousel-slide"><picture><source type="image/avif" srcset="assets/images/waterfall-400.avif 400w, assets/images/waterfall-800.avif 800w, assets/images/waterfall-1600.avif 1600w" sizes="(max-width: 900px) 90vw, 70vw"><source type="image/webp" srcset="assets/images/waterfall-400.webp 400w, assets/images/waterfall-800.webp 800w, assets/images/waterfall-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 70vw"><img src="assets/images/waterfall.jpg" width="1600" height="800" loading="lazy" decoding="async" alt="Waterfall cascading into a forested valley"></picture></div>
+                            <div class="carousel-slide js-carousel-slide"><picture><source type="image/avif" srcset="assets/images/granite-cliffs-400.avif 400w, assets/images/granite-cliffs-800.avif 800w, assets/images/granite-cliffs-1600.avif 1600w" sizes="(max-width: 900px) 90vw, 70vw"><source type="image/webp" srcset="assets/images/granite-cliffs-400.webp 400w, assets/images/granite-cliffs-800.webp 800w, assets/images/granite-cliffs-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 70vw"><img src="assets/images/granite-cliffs.jpg" width="1600" height="800" loading="lazy" decoding="async" alt="Granite cliffs above a forest and river"></picture></div>
                         </div><div class="carousel-dots js-carousel-dots"></div><div class="carousel-buttons js-carousel-buttons"><button class="button button-primary prev js-carousel-prev" type="button" aria-label="Previous slide">‹</button><button class="button button-primary next js-carousel-next" type="button" aria-label="Next slide">›</button></div></div>
                     </div></div>
                 </section>

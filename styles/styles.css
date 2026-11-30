@@ -1,22 +1,23 @@
 /* Import all stylesheets into a single file using Bun. */
 
-/* Component Themes */
-@import "./components/accordion/theme.css";
-@import "./components/button/theme.css";
-@import "./components/card/theme.css";
-@import "./components/card-container/theme.css";
-@import "./components/link/theme.css";
-@import "./components/list/theme.css";
-@import "./components/modal/theme.css";
+/* Component Themes: Preserve the existing cascade layer precedence. */
+@layer accordion, button, card, card-container, link, list, modal, carousel;
 
 /* Component Styles */
 @import "./components/accordion/accordion.css";
+/* Load the button.css stylesheet. */
 @import "./components/button/button.css";
+/* Load the card-container.css stylesheet. */
 @import "./components/card-container/card-container.css";
+/* Load the card.css stylesheet. */
 @import "./components/card/card.css";
+/* Load the carousel.css stylesheet. */
 @import "./components/carousel/carousel.css";
+/* Load the link.css stylesheet. */
 @import "./components/link/link.css";
+/* Load the list.css stylesheet. */
 @import "./components/list/list.css";
+/* Load the modal.css stylesheet. */
 @import "./components/modal/modal.css";
 
 /* Dashboard Styles */

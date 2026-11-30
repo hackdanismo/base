@@ -16,10 +16,11 @@ const result = await Bun.build({
 
     // Naming: Set the output filename
     naming: {
+        // Name the generated CSS bundle.
         entry: "styles.min.css"
-    }
+    } // End output naming options.
 
-});
+}); // Complete the CSS build request.
 
 /* Build Validation: Check whether bundling succeeded */
 if (!result.success) {
@@ -30,7 +31,7 @@ if (!result.success) {
     // Exit: Stop execution with a failure status
     process.exit(1);
 
-}
+} // End build failure handling.
 
 /* Success: Confirm that the stylesheet was generated */
 console.log("CSS successfully bundled and minified.");

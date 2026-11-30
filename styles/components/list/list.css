@@ -1,18 +1,39 @@
+/*
+ * Theme: List
+ * Component: styles/components/list/list.css
+ *
+ * Set the list styling within this stylesheet file.
+ * The values get passed into the list component to apply styling.
+ */
+
 @layer list {
+    /* Target all list items except the last item in the list. */
+    ul li:not(:last-child) {
+        /* Set the vertical space/gap between each list item. */
+        --list-item-gap: 0.5rem;
+    } /* End ul li:not(:last-child). */
+
+    /* Bullet point styling. */
+    ul li::marker {
+        /* Unordered list bullet color. */
+        --list-bullet-color: inherit;
+    } /* End ul li::marker. */
+
+    /* Apply styles to ul. */
     ul {
         /* Remove default left padding to align the list. */
         padding-left: 1rem;
-    }
+    } /* End ul. */
 
     /* Apply styling for all li elements except the last child in the list. */
     ul li:not(:last-child) {
         /* Add margin to provide spacing and retain list layout. */
         margin-bottom: var(--list-item-gap, 0.5rem);
-    }
+    } /* End ul li:not(:last-child). */
 
     /* List bullets. */
     ul li::marker {
         /* Set the bullet color of the list item or fallback to inherit the parent. */
         color: var(--list-bullet-color, inherit);
-    }
-}
+    } /* End ul li::marker. */
+} /* End @layer list. */

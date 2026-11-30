@@ -32,7 +32,7 @@ if (!slidesContainer || slides.length === 0) {
     // Warning: Notify developers when no carousel slides are found
     console.warn("Carousel slides were not found.");
 
-} else {
+} else { // Initialize controls when carousel slides are available.
 
     /* Single Slide Check: Hide unnecessary controls when only one slide exists */
     if (slides.length <= 1) {
@@ -119,7 +119,13 @@ if (!slidesContainer || slides.length === 0) {
 
         // Slide Translation: Move the slide container to the selected slide
         slidesContainer.style.transform =
+            // Translate left by the selected slide index multiplied by its width.
             `translateX(-${currentIndex * slideWidth}px)`;
+
+        slides.forEach((slide, index) => {
+            slide.setAttribute('aria-hidden', String(index !== currentIndex));
+            slide.inert = index !== currentIndex;
+        });
 
         // Dot Loop: Update the active state of every pagination dot
         dots.forEach((dot, index) => {
@@ -133,7 +139,7 @@ if (!slidesContainer || slides.length === 0) {
                 // Current Attribute: Mark the selected pagination button
                 dot.setAttribute("aria-current", "true");
 
-            } else {
+            } else { // Clear the accessibility marker on inactive dots.
 
                 // Remove Attribute: Clear the current state from inactive buttons
                 dot.removeAttribute("aria-current");
@@ -144,35 +150,57 @@ if (!slidesContainer || slides.length === 0) {
 
     } // End updateCarousel function
 
-    /* Start Auto Scroll: Automatically advance the carousel at regular intervals */
+    const pauseButton = carousel.querySelector('.js-carousel-pause');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = reducedMotion.matches;
+    let hovered = false;
+    let focused = carousel.contains(document.activeElement);
+
+    // A manual pause persists after focus or the pointer leaves the carousel.
     function startAutoScroll() {
-
-        // Single Slide Guard: Disable automatic scrolling when unnecessary
-        if (slides.length <= 1) return;
-
-        // Start Interval: Run the slide advancement every five seconds
-        autoScrollInterval = setInterval(() => {
-
-            // Next Index: Advance the slide and loop back after the final slide
-            currentIndex = (currentIndex + 1) % slides.length;
-
-            // Update Carousel: Display the next slide
-            updateCarousel();
-
-        }, 5000); // End automatic scrolling interval
-
-    } // End startAutoScroll function
-
-    /* Reset Auto Scroll: Restart the timer after manual navigation */
-    function resetAutoScroll() {
-
-        // Clear Interval: Stop the existing automatic scrolling timer
         clearInterval(autoScrollInterval);
+        const suspended = paused || hovered || focused || document.hidden;
+        if (pauseButton) {
+            pauseButton.textContent = paused ? 'Resume slideshow' : 'Pause slideshow';
+            pauseButton.hidden = slides.length <= 1;
+        }
+        slidesContainer.setAttribute('aria-live', suspended ? 'polite' : 'off');
+        if (suspended || slides.length <= 1 || !pauseButton) return;
+        autoScrollInterval = setInterval(() => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateCarousel();
+        }, 5000);
+    }
 
-        // Restart Interval: Begin a fresh automatic scrolling timer
+    function resetAutoScroll() {
         startAutoScroll();
+    }
 
-    } // End resetAutoScroll function
+    pauseButton?.addEventListener('click', () => {
+        paused = !paused;
+        startAutoScroll();
+    });
+    carousel.addEventListener('mouseenter', () => {
+        hovered = true;
+        startAutoScroll();
+    });
+    carousel.addEventListener('mouseleave', () => {
+        hovered = false;
+        startAutoScroll();
+    });
+    carousel.addEventListener('focusin', () => {
+        focused = true;
+        startAutoScroll();
+    });
+    carousel.addEventListener('focusout', (event) => {
+        focused = carousel.contains(event.relatedTarget);
+        startAutoScroll();
+    });
+    reducedMotion.addEventListener('change', (event) => {
+        if (event.matches) paused = true;
+        startAutoScroll();
+    });
+    document.addEventListener('visibilitychange', startAutoScroll);
 
     /* Next Button: Handle navigation to the next slide */
     nextButton?.addEventListener("click", () => {
@@ -193,6 +221,7 @@ if (!slidesContainer || slides.length === 0) {
 
         // Previous Index: Move backwards and wrap to the final slide if necessary
         currentIndex =
+            // Wrap backwards from the first slide to the last slide.
             (currentIndex - 1 + slides.length) % slides.length;
 
         // Update Carousel: Display the newly selected slide

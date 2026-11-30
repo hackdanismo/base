@@ -8,7 +8,8 @@
     "css:dev": "bun build ./styles/styles.css --outdir ./dist --target browser --watch",
     "js:build": "bun build ./scripts/build-scripts.js --outfile ./dist/scripts.min.js --minify --target browser",
     "js:dev": "bun build ./scripts/build-scripts.js --outfile ./dist/scripts.js --target browser --watch",
-    "build": "bun run css:build && bun run js:build"
+    "build": "bun run images:build && bun run css:build && bun run js:build",
+    "images:build": "bun run scripts/build-images.js"
   },
   "repository": {
     "type": "git",
@@ -16,10 +17,16 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "type": "commonjs",
   "bugs": {
     "url": "https://github.com/hackdanismo/base/issues"
   },
-  "homepage": "https://github.com/hackdanismo/base#readme"
+  "homepage": "https://github.com/hackdanismo/base#readme",
+  "dependencies": {
+    "highlight.js": "^11.12.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
 }
