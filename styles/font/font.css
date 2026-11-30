@@ -1,11 +1,15 @@
+/* Group styles in the fonts cascade layer. */
 @layer fonts {
     /* darker-grotesque-regular - latin */
     @font-face {
          /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
         font-display: swap;
+        /* Set font family to 'Darker Grotesque'. */
         font-family: 'Darker Grotesque';
+        /* Set font style to normal. */
         font-style: normal;
+        /* Set font weight to 400. */
         font-weight: 400;
         src: url('../../fonts/darker-grotesque-v10-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-    }
-}
+    } /* End @font-face. */
+} /* End @layer fonts. */

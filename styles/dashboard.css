@@ -10,105 +10,640 @@
     background: var(--dashboard-bg); /* Applies the dashboard background. */
     color: var(--dashboard-text); /* Sets the default text colour. */
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; /* Uses a modern system font stack. */
-}
+} /* End .dashboard-body. */
 
 /* Dashboard layout: Two-column sidebar and content grid. */
-.dashboard { display: grid; grid-template-columns: 16rem minmax(0, 1fr); min-height: 100vh; }
+.dashboard {
+    /* Set display to grid. */
+    display: grid;
+    /* Set grid template columns to 16rem minmax(0, 1fr). */
+    grid-template-columns: 16rem minmax(0, 1fr);
+    /* Set min height to 100vh. */
+    min-height: 100vh;
+} /* End .dashboard. */
+
 /* Sidebar: Keeps component navigation visible while scrolling. */
-.dashboard-sidebar { position: sticky; top: 0; height: 100vh; box-sizing: border-box; padding: 1.75rem 1rem; border-right: 0.0625rem solid var(--dashboard-border); background: var(--dashboard-surface); overflow-y: auto; }
+.dashboard-sidebar {
+    /* Set position to sticky. */
+    position: sticky;
+    /* Set top to 0. */
+    top: 0;
+    /* Set height to 100vh. */
+    height: 100vh;
+    /* Set box sizing to border-box. */
+    box-sizing: border-box;
+    /* Set padding to 1.75rem 1rem. */
+    padding: 1.75rem 1rem;
+    /* Set border right to 0.0625rem solid var(--dashboard-border). */
+    border-right: 0.0625rem solid var(--dashboard-border);
+    /* Set background to var(--dashboard-surface). */
+    background: var(--dashboard-surface);
+    /* Set overflow y to auto. */
+    overflow-y: auto;
+} /* End .dashboard-sidebar. */
+
 /* Brand: Aligns the product mark and wordmark. */
-.dashboard-brand { display: flex; align-items: center; gap: 0.625rem; padding: 0.5rem 0.75rem; color: var(--dashboard-text); font-size: 1.0625rem; font-weight: 750; text-decoration: none; }
+.dashboard-brand {
+    /* Set display to flex. */
+    display: flex;
+    /* Set align items to center. */
+    align-items: center;
+    /* Set gap to 0.625rem. */
+    gap: 0.625rem;
+    /* Set padding to 0.5rem 0.75rem. */
+    padding: 0.5rem 0.75rem;
+    /* Set color to var(--dashboard-text). */
+    color: var(--dashboard-text);
+    /* Set font size to 1.0625rem. */
+    font-size: 1.0625rem;
+    /* Set font weight to 750. */
+    font-weight: 750;
+    /* Set text decoration to none. */
+    text-decoration: none;
+} /* End .dashboard-brand. */
+
 /* Brand mark: Small highlighted symbol. */
-.dashboard-brand-mark { display: grid; place-items: center; width: 1.875rem; height: 1.875rem; border-radius: 0.5rem; background: var(--dashboard-text); color: #fff; }
+.dashboard-brand-mark {
+    /* Set display to grid. */
+    display: grid;
+    /* Set place items to center. */
+    place-items: center;
+    /* Set width to 1.875rem. */
+    width: 1.875rem;
+    /* Set height to 1.875rem. */
+    height: 1.875rem;
+    /* Set border radius to 0.5rem. */
+    border-radius: 0.5rem;
+    /* Set background to var(--dashboard-text). */
+    background: var(--dashboard-text);
+    /* Set color to #fff. */
+    color: #fff;
+} /* End .dashboard-brand-mark. */
+
 /* Brand descriptor: Secondary inline label. */
-.dashboard-brand-subtitle { font-size: 0.75rem; font-weight: 500; color: var(--dashboard-muted); }
+.dashboard-brand-subtitle {
+    /* Set font size to 0.75rem. */
+    font-size: 0.75rem;
+    /* Set font weight to 500. */
+    font-weight: 500;
+    /* Set color to var(--dashboard-muted). */
+    color: var(--dashboard-muted);
+} /* End .dashboard-brand-subtitle. */
+
 /* Navigation label: Creates a clear sidebar group. */
-.dashboard-nav-label { margin: 2.5rem 0.75rem 0.75rem; font-size: 0.6875rem; font-weight: 750; letter-spacing: 0.1em; color: var(--dashboard-muted); }
+.dashboard-nav-label {
+    /* Set margin to 2.5rem 0.75rem 0.75rem. */
+    margin: 2.5rem 0.75rem 0.75rem;
+    /* Set font size to 0.6875rem. */
+    font-size: 0.6875rem;
+    /* Set font weight to 750. */
+    font-weight: 750;
+    /* Set letter spacing to 0.1em. */
+    letter-spacing: 0.1em;
+    /* Set color to var(--dashboard-muted). */
+    color: var(--dashboard-muted);
+} /* End .dashboard-nav-label. */
+
 /* Navigation menu: Arranges links vertically. */
-.dashboard-nav { display: grid; gap: 0.1875rem; }
+.dashboard-nav {
+    /* Set display to grid. */
+    display: grid;
+    /* Set gap to 0.1875rem. */
+    gap: 0.1875rem;
+} /* End .dashboard-nav. */
+
 /* Navigation links: Large click areas with rounded corners. */
-.dashboard-nav a { padding: 0.625rem 0.75rem; border-radius: 0.5rem; color: #334155; text-decoration: none; font-size: 0.875rem; font-weight: 500; }
+.dashboard-nav a {
+    /* Set padding to 0.625rem 0.75rem. */
+    padding: 0.625rem 0.75rem;
+    /* Set border radius to 0.5rem. */
+    border-radius: 0.5rem;
+    /* Set color to #334155. */
+    color: #334155;
+    /* Set text decoration to none. */
+    text-decoration: none;
+    /* Set font size to 0.875rem. */
+    font-size: 0.875rem;
+    /* Set font weight to 500. */
+    font-weight: 500;
+} /* End .dashboard-nav a. */
+
 /* Navigation hover/active: Highlights the current component. */
-.dashboard-nav a:hover, .dashboard-nav a[aria-current="location"] { background: #eff6ff; color: #1d4ed8; }
+.dashboard-nav a:hover, .dashboard-nav a[aria-current="location"] {
+    /* Set background to #eff6ff. */
+    background: #eff6ff;
+    /* Set color to #1d4ed8. */
+    color: #1d4ed8;
+} /* End .dashboard-nav a:hover, .dashboard-nav a[aria-current="location"]. */
+
 /* Sidebar footer: Displays implementation technologies. */
-.dashboard-sidebar-footer { margin: 3rem 0.75rem 0; font-size: 0.75rem; color: var(--dashboard-muted); }
+.dashboard-sidebar-footer {
+    /* Set margin to 3rem 0.75rem 0. */
+    margin: 3rem 0.75rem 0;
+    /* Set font size to 0.75rem. */
+    font-size: 0.75rem;
+    /* Set color to var(--dashboard-muted). */
+    color: var(--dashboard-muted);
+} /* End .dashboard-sidebar-footer. */
+
 /* Main shell: Prevents content from overflowing the grid. */
-.dashboard-main-shell { min-width: 0; }
+.dashboard-main-shell {
+    /* Set min width to 0. */
+    min-width: 0;
+} /* End .dashboard-main-shell. */
+
 /* Top bar: Provides a persistent context header. */
-.dashboard-topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 1rem; min-height: 4rem; padding: 0.75rem clamp(1rem, 4vw, 3rem); box-sizing: border-box; border-bottom: 0.0625rem solid var(--dashboard-border); background: rgb(255 255 255 / 95%); backdrop-filter: blur(0.75rem); }
+.dashboard-topbar {
+    /* Set position to sticky. */
+    position: sticky;
+    /* Set top to 0. */
+    top: 0;
+    /* Set z index to 20. */
+    z-index: 20;
+    /* Set display to flex. */
+    display: flex;
+    /* Set align items to center. */
+    align-items: center;
+    /* Set gap to 1rem. */
+    gap: 1rem;
+    /* Set min height to 4rem. */
+    min-height: 4rem;
+    /* Set padding to 0.75rem clamp(1rem, 4vw, 3rem). */
+    padding: 0.75rem clamp(1rem, 4vw, 3rem);
+    /* Set box sizing to border-box. */
+    box-sizing: border-box;
+    /* Set border bottom to 0.0625rem solid var(--dashboard-border). */
+    border-bottom: 0.0625rem solid var(--dashboard-border);
+    /* Set background to rgb(255 255 255 / 95%). */
+    background: rgb(255 255 255 / 95%);
+    /* Set backdrop filter to blur(0.75rem). */
+    backdrop-filter: blur(0.75rem);
+} /* End .dashboard-topbar. */
+
 /* Breadcrumb: Shows the page location. */
-.dashboard-breadcrumb { font-size: 0.875rem; color: #475569; }
+.dashboard-breadcrumb {
+    /* Set font size to 0.875rem. */
+    font-size: 0.875rem;
+    /* Set color to #475569. */
+    color: #475569;
+} /* End .dashboard-breadcrumb. */
+
 /* Breadcrumb separator: Spacing between levels. */
-.dashboard-breadcrumb span { padding: 0 0.375rem; color: #94a3b8; }
+.dashboard-breadcrumb span {
+    /* Set padding to 0 0.375rem. */
+    padding: 0 0.375rem;
+    /* Set color to #94a3b8. */
+    color: #94a3b8;
+} /* End .dashboard-breadcrumb span. */
+
 /* Top bar tag: Indicates the implementation approach. */
-.dashboard-topbar-tag { margin-left: auto; padding: 0.375rem 0.625rem; border: 0.0625rem solid var(--dashboard-border); border-radius: 999rem; font-size: 0.75rem; color: #475569; }
+.dashboard-topbar-tag {
+    /* Set margin left to auto. */
+    margin-left: auto;
+    /* Set padding to 0.375rem 0.625rem. */
+    padding: 0.375rem 0.625rem;
+    /* Set border to 0.0625rem solid var(--dashboard-border). */
+    border: 0.0625rem solid var(--dashboard-border);
+    /* Set border radius to 999rem. */
+    border-radius: 999rem;
+    /* Set font size to 0.75rem. */
+    font-size: 0.75rem;
+    /* Set color to #475569. */
+    color: #475569;
+} /* End .dashboard-topbar-tag. */
+
 /* Mobile menu button: Hidden at desktop sizes. */
-.dashboard-menu-toggle { display: none; padding: 0.375rem 0.625rem; border: 0.0625rem solid var(--dashboard-border); border-radius: 0.375rem; background: #fff; cursor: pointer; }
+.dashboard-menu-toggle {
+    /* Set display to none. */
+    display: none;
+    /* Set padding to 0.375rem 0.625rem. */
+    padding: 0.375rem 0.625rem;
+    /* Set border to 0.0625rem solid var(--dashboard-border). */
+    border: 0.0625rem solid var(--dashboard-border);
+    /* Set border radius to 0.375rem. */
+    border-radius: 0.375rem;
+    /* Set background to #fff. */
+    background: #fff;
+    /* Set cursor to pointer. */
+    cursor: pointer;
+} /* End .dashboard-menu-toggle. */
+
 /* Content: Defines the maximum width and vertical rhythm. */
-.dashboard-content { width: min(100%, 72rem); box-sizing: border-box; margin-inline: auto; padding: 3rem clamp(1rem, 4vw, 3rem) 6rem; }
+.dashboard-content {
+    /* Set width to min(100%, 72rem). */
+    width: min(100%, 72rem);
+    /* Set box sizing to border-box. */
+    box-sizing: border-box;
+    /* Set margin inline to auto. */
+    margin-inline: auto;
+    /* Set padding to 3rem clamp(1rem, 4vw, 3rem) 6rem. */
+    padding: 3rem clamp(1rem, 4vw, 3rem) 6rem;
+} /* End .dashboard-content. */
+
 /* Intro heading group: Introduces the library. */
-.dashboard-intro { margin-bottom: 3.5rem; }
+.dashboard-intro {
+    /* Set margin bottom to 3.5rem. */
+    margin-bottom: 3.5rem;
+} /* End .dashboard-intro. */
+
 /* Eyebrow: Small category label. */
-.dashboard-eyebrow { font-size: 0.6875rem; font-weight: 750; letter-spacing: 0.12em; color: var(--dashboard-accent); }
+.dashboard-eyebrow {
+    /* Set font size to 0.6875rem. */
+    font-size: 0.6875rem;
+    /* Set font weight to 750. */
+    font-weight: 750;
+    /* Set letter spacing to 0.12em. */
+    letter-spacing: 0.12em;
+    /* Set color to var(--dashboard-accent). */
+    color: var(--dashboard-accent);
+} /* End .dashboard-eyebrow. */
+
 /* Main heading: Large, compact title. */
-.dashboard-intro h1 { margin: 0.5rem 0 0.625rem; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.15; letter-spacing: -0.035em; }
+.dashboard-intro h1 {
+    /* Set margin to 0.5rem 0 0.625rem. */
+    margin: 0.5rem 0 0.625rem;
+    /* Set font size to clamp(2rem, 4vw, 2.75rem). */
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    /* Set line height to 1.15. */
+    line-height: 1.15;
+    /* Set letter spacing to -0.035em. */
+    letter-spacing: -0.035em;
+} /* End .dashboard-intro h1. */
+
 /* Intro text: Constrains reading width. */
-.dashboard-intro p { max-width: 43rem; margin: 0; color: var(--dashboard-muted); line-height: 1.65; }
+.dashboard-intro p {
+    /* Set max width to 43rem. */
+    max-width: 43rem;
+    /* Set margin to 0. */
+    margin: 0;
+    /* Set color to var(--dashboard-muted). */
+    color: var(--dashboard-muted);
+    /* Set line height to 1.65. */
+    line-height: 1.65;
+} /* End .dashboard-intro p. */
+
 /* Section: Adds spacing and anchors below the sticky bar. */
-.component-section { margin-bottom: 3.5rem; scroll-margin-top: 6rem; }
+.component-section {
+    /* Set margin bottom to 3.5rem. */
+    margin-bottom: 3.5rem;
+    /* Set scroll margin top to 6rem. */
+    scroll-margin-top: 6rem;
+} /* End .component-section. */
+
 /* Section heading: Aligns title and category label. */
-.component-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.component-heading {
+    /* Set display to flex. */
+    display: flex;
+    /* Set align items to flex-start. */
+    align-items: flex-start;
+    /* Set justify content to space-between. */
+    justify-content: space-between;
+    /* Set gap to 1rem. */
+    gap: 1rem;
+    /* Set margin bottom to 1.25rem. */
+    margin-bottom: 1.25rem;
+} /* End .component-heading. */
+
 /* Component title: Defines the section title. */
-.component-heading h2 { margin: 0 0 0.375rem; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.025em; }
+.component-heading h2 {
+    /* Set margin to 0 0 0.375rem. */
+    margin: 0 0 0.375rem;
+    /* Set font size to 1.5rem. */
+    font-size: 1.5rem;
+    /* Set line height to 1.25. */
+    line-height: 1.25;
+    /* Set letter spacing to -0.025em. */
+    letter-spacing: -0.025em;
+} /* End .component-heading h2. */
+
 /* Component description: Brief help text. */
-.component-heading p { margin: 0; color: var(--dashboard-muted); font-size: 0.875rem; line-height: 1.5; }
+.component-heading p {
+    /* Set margin to 0. */
+    margin: 0;
+    /* Set color to var(--dashboard-muted). */
+    color: var(--dashboard-muted);
+    /* Set font size to 0.875rem. */
+    font-size: 0.875rem;
+    /* Set line height to 1.5. */
+    line-height: 1.5;
+} /* End .component-heading p. */
+
 /* Type tag: Small neutral component-category label. */
-.component-type { flex-shrink: 0; padding: 0.375rem 0.625rem; border: 0.0625rem solid var(--dashboard-border); border-radius: 0.375rem; font-size: 0.75rem; color: #475569; }
+.component-type {
+    /* Set flex shrink to 0. */
+    flex-shrink: 0;
+    /* Set padding to 0.375rem 0.625rem. */
+    padding: 0.375rem 0.625rem;
+    /* Set border to 0.0625rem solid var(--dashboard-border). */
+    border: 0.0625rem solid var(--dashboard-border);
+    /* Set border radius to 0.375rem. */
+    border-radius: 0.375rem;
+    /* Set font size to 0.75rem. */
+    font-size: 0.75rem;
+    /* Set color to #475569. */
+    color: #475569;
+} /* End .component-type. */
+
 /* Showcase: Contains the live component and its code tabs. */
-.component-showcase { overflow: hidden; border: 0.0625rem solid var(--dashboard-border); border-radius: 0.75rem; background: var(--dashboard-surface); box-shadow: 0 0.125rem 0.5rem rgb(15 23 42 / 3%); }
+.component-showcase {
+    /* Set overflow to hidden. */
+    overflow: hidden;
+    /* Set border to 0.0625rem solid var(--dashboard-border). */
+    border: 0.0625rem solid var(--dashboard-border);
+    /* Set border radius to 0.75rem. */
+    border-radius: 0.75rem;
+    /* Set background to var(--dashboard-surface). */
+    background: var(--dashboard-surface);
+    /* Set box shadow to 0 0.125rem 0.5rem rgb(15 23 42 / 3%). */
+    box-shadow: 0 0.125rem 0.5rem rgb(15 23 42 / 3%);
+} /* End .component-showcase. */
+
 /* Preview: Gives components breathing room without changing their CSS. */
-.component-preview { padding: clamp(1.25rem, 3vw, 2.25rem); min-width: 0; }
+.component-preview {
+    /* Set padding to clamp(1.25rem, 3vw, 2.25rem). */
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    /* Set min width to 0. */
+    min-width: 0;
+} /* End .component-preview. */
+
 /* Direct-child spacing: Keeps adjacent examples readable. */
 /****.component-preview > :not(:last-child) { margin-right: 0.625rem; }***/
 /* Carousel preview: Avoids extra width constraints on media. */
-#carousels .component-preview { padding: 1.25rem; }
+#carousels .component-preview {
+    /* Set padding to 1.25rem. */
+    padding: 1.25rem;
+} /* End #carousels .component-preview. */
+
 /* Code toolbar: Holds language tabs and copy action. */
-.component-code-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.625rem 0.875rem; border-top: 0.0625rem solid var(--dashboard-border); border-bottom: 0.0625rem solid var(--dashboard-border); background: #f8fafc; }
+.component-code-toolbar {
+    /* Set display to flex. */
+    display: flex;
+    /* Set align items to center. */
+    align-items: center;
+    /* Set justify content to space-between. */
+    justify-content: space-between;
+    /* Set gap to 1rem. */
+    gap: 1rem;
+    /* Set padding to 0.625rem 0.875rem. */
+    padding: 0.625rem 0.875rem;
+    /* Set border top to 0.0625rem solid var(--dashboard-border). */
+    border-top: 0.0625rem solid var(--dashboard-border);
+    /* Set border bottom to 0.0625rem solid var(--dashboard-border). */
+    border-bottom: 0.0625rem solid var(--dashboard-border);
+    /* Set background to #f8fafc. */
+    background: #f8fafc;
+} /* End .component-code-toolbar. */
+
 /* Tabs group: Horizontal navigation between languages. */
-.component-tabs { display: flex; gap: 0.25rem; }
+.component-tabs {
+    /* Set display to flex. */
+    display: flex;
+    /* Set gap to 0.25rem. */
+    gap: 0.25rem;
+} /* End .component-tabs. */
+
 /* Code tab: Removes browser defaults and creates a compact control. */
-.component-tab { padding: 0.5rem 0.875rem; border: 0; border-radius: 0.375rem; background: transparent; color: #64748b; font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
+.component-tab {
+    /* Set padding to 0.5rem 0.875rem. */
+    padding: 0.5rem 0.875rem;
+    /* Set border to 0. */
+    border: 0;
+    /* Set border radius to 0.375rem. */
+    border-radius: 0.375rem;
+    /* Set background to transparent. */
+    background: transparent;
+    /* Set color to #64748b. */
+    color: #64748b;
+    /* Set font to inherit. */
+    font: inherit;
+    /* Set font size to 0.8125rem. */
+    font-size: 0.8125rem;
+    /* Set font weight to 600. */
+    font-weight: 600;
+    /* Set cursor to pointer. */
+    cursor: pointer;
+} /* End .component-tab. */
+
 /* Selected code tab: Distinguishes the active language. */
-.component-tab[aria-selected="true"] { background: #fff; color: #0f172a; box-shadow: 0 0 0 0.0625rem #e2e8f0; }
+.component-tab[aria-selected="true"] {
+    /* Set background to #fff. */
+    background: #fff;
+    /* Set color to #0f172a. */
+    color: #0f172a;
+    /* Set box shadow to 0 0 0 0.0625rem #e2e8f0. */
+    box-shadow: 0 0 0 0.0625rem #e2e8f0;
+} /* End .component-tab[aria-selected="true"]. */
+
 /* Copy control: Right-aligned secondary action. */
-.component-copy { padding: 0.5rem 0.75rem; border: 0.0625rem solid #cbd5e1; border-radius: 0.375rem; background: #fff; color: #334155; font: inherit; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+.component-copy {
+    /* Set padding to 0.5rem 0.75rem. */
+    padding: 0.5rem 0.75rem;
+    /* Set border to 0.0625rem solid #cbd5e1. */
+    border: 0.0625rem solid #cbd5e1;
+    /* Set border radius to 0.375rem. */
+    border-radius: 0.375rem;
+    /* Set background to #fff. */
+    background: #fff;
+    /* Set color to #334155. */
+    color: #334155;
+    /* Set font to inherit. */
+    font: inherit;
+    /* Set font size to 0.75rem. */
+    font-size: 0.75rem;
+    /* Set font weight to 600. */
+    font-weight: 600;
+    /* Set cursor to pointer. */
+    cursor: pointer;
+} /* End .component-copy. */
+
 /* Copy hover: Offers mouse feedback. */
-.component-copy:hover { border-color: #94a3b8; background: #f1f5f9; }
+.component-copy:hover {
+    /* Set border color to #94a3b8. */
+    border-color: #94a3b8;
+    /* Set background to #f1f5f9. */
+    background: #f1f5f9;
+} /* End .component-copy:hover. */
+
 /* Code view: Scrolls long lines without expanding the layout. */
-.component-code { margin: 0; padding: 1.25rem; max-height: 24rem; overflow: auto; background: #0f172a; color: #e2e8f0; font-size: 0.8125rem; line-height: 1.65; text-align: left; tab-size: 4; }
+.component-code {
+    /* Set margin to 0. */
+    margin: 0;
+    /* Set padding to 1.25rem. */
+    padding: 1.25rem;
+    /* Set max height to 24rem. */
+    max-height: 24rem;
+    /* Set overflow to auto. */
+    overflow: auto;
+    /* Set background to #0f172a. */
+    background: #0f172a;
+    /* Set color to #e2e8f0. */
+    color: #e2e8f0;
+    /* Set font size to 0.8125rem. */
+    font-size: 0.8125rem;
+    /* Set line height to 1.65. */
+    line-height: 1.65;
+    /* Set text align to left. */
+    text-align: left;
+    /* Set tab size to 4. */
+    tab-size: 4;
+} /* End .component-code. */
+
 /* Code text: Uses a readable monospace typeface. */
-.component-code code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
+.component-code code {
+    /* Set font family to ui-monospace, SFMono-Regular, Menlo, Consolas, monospace. */
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    /* Set white space to pre. */
+    white-space: pre;
+} /* End .component-code code. */
+
+/* Syntax highlighting: Scoped to source panels on their dark background. */
+.component-code .hljs-comment,
+.component-code .hljs-quote { color: #94a3b8; }
+.component-code .hljs-keyword,
+.component-code .hljs-selector-tag,
+.component-code .hljs-literal { color: #c4b5fd; }
+.component-code .hljs-name,
+.component-code .hljs-tag { color: #93c5fd; }
+.component-code .hljs-attr,
+.component-code .hljs-attribute,
+.component-code .hljs-variable,
+.component-code .hljs-selector-class,
+.component-code .hljs-selector-id { color: #fcd34d; }
+.component-code .hljs-string,
+.component-code .hljs-regexp,
+.component-code .hljs-selector-attr,
+.component-code .hljs-selector-pseudo { color: #86efac; }
+.component-code .hljs-number,
+.component-code .hljs-symbol { color: #fdba74; }
+.component-code .hljs-title,
+.component-code .hljs-built_in,
+.component-code .hljs-type { color: #67e8f9; }
+.component-code .hljs-meta { color: #f9a8d4; }
+.component-code .hljs-subst { color: #e2e8f0; }
+
 /* Focus states: Visible outline for keyboard users. */
-.dashboard a:focus-visible, .dashboard button:focus-visible { outline: 0.125rem solid var(--dashboard-accent); outline-offset: 0.1875rem; }
+.dashboard a:focus-visible, .dashboard button:focus-visible {
+    /* Set outline to 0.125rem solid var(--dashboard-accent). */
+    outline: 0.125rem solid var(--dashboard-accent);
+    /* Set outline offset to 0.1875rem. */
+    outline-offset: 0.1875rem;
+} /* End .dashboard a:focus-visible, .dashboard button:focus-visible. */
+
 /* Screen-reader utility: Keeps descriptive content accessible. */
-.sr-only { position: absolute; width: 0.0625rem; height: 0.0625rem; padding: 0; margin: -0.0625rem; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.sr-only {
+    /* Set position to absolute. */
+    position: absolute;
+    /* Set width to 0.0625rem. */
+    width: 0.0625rem;
+    /* Set height to 0.0625rem. */
+    height: 0.0625rem;
+    /* Set padding to 0. */
+    padding: 0;
+    /* Set margin to -0.0625rem. */
+    margin: -0.0625rem;
+    /* Set overflow to hidden. */
+    overflow: hidden;
+    /* Set clip to rect(0, 0, 0, 0). */
+    clip: rect(0, 0, 0, 0);
+    /* Set white space to nowrap. */
+    white-space: nowrap;
+    /* Set border to 0. */
+    border: 0;
+} /* End .sr-only. */
+
 
 /* Tablet/mobile: Collapse navigation into a toggleable overlay. */
 @media (max-width: 56rem) {
-    .dashboard { grid-template-columns: minmax(0, 1fr); } /* Uses one main column. */
-    .dashboard-sidebar { position: fixed; z-index: 40; width: min(18rem, 85vw); transform: translateX(-100%); transition: transform 0.2s ease; box-shadow: 0.5rem 0 1.5rem rgb(15 23 42 / 8%); } /* Hides sidebar off screen. */
-    .dashboard-sidebar.is-open { transform: translateX(0); } /* Reveals the sidebar when requested. */
-    .dashboard-menu-toggle { display: inline-flex; } /* Shows the mobile menu trigger. */
-    .dashboard-content { padding-top: 2rem; } /* Reduces top spacing. */
-}
+    /* Apply styles to .dashboard. */
+    .dashboard {
+        /* Set grid template columns to minmax(0, 1fr). */
+        grid-template-columns: minmax(0, 1fr);
+    } /* Uses one main column. */
+
+    /* Apply styles to .dashboard-sidebar. */
+    .dashboard-sidebar {
+        /* Set position to fixed. */
+        position: fixed;
+        /* Set z index to 40. */
+        z-index: 40;
+        /* Set width to min(18rem, 85vw). */
+        width: min(18rem, 85vw);
+        /* Set transform to translateX(-100%). */
+        transform: translateX(-100%);
+        /* Set transition to transform 0.2s ease. */
+        transition: transform 0.2s ease;
+        /* Set box shadow to 0.5rem 0 1.5rem rgb(15 23 42 / 8%). */
+        box-shadow: 0.5rem 0 1.5rem rgb(15 23 42 / 8%);
+    } /* Hides sidebar off screen. */
+
+    /* Apply styles to .dashboard-sidebar.is-open. */
+    .dashboard-sidebar.is-open {
+        /* Set transform to translateX(0). */
+        transform: translateX(0);
+    } /* Reveals the sidebar when requested. */
+
+    /* Apply styles to .dashboard-menu-toggle. */
+    .dashboard-menu-toggle {
+        /* Set display to inline-flex. */
+        display: inline-flex;
+    } /* Shows the mobile menu trigger. */
+
+    /* Apply styles to .dashboard-content. */
+    .dashboard-content {
+        /* Set padding top to 2rem. */
+        padding-top: 2rem;
+    } /* Reduces top spacing. */
+
+} /* End .dashboard-content. */
 /* Small screens: Prevent code-tab controls from becoming cramped. */
 @media (max-width: 32rem) {
-    .component-type { display: none; } /* Hides optional metadata. */
-    .component-tab { padding: 0.5rem 0.625rem; } /* Makes tabs more compact. */
-    .component-code-toolbar { padding: 0.5rem; } /* Reduces toolbar padding. */
-    .component-preview { padding: 1rem; } /* Reduces preview padding. */
-}
+    /* Apply styles to .component-type. */
+    .component-type {
+        /* Set display to none. */
+        display: none;
+    } /* Hides optional metadata. */
+
+    /* Apply styles to .component-tab. */
+    .component-tab {
+        /* Set padding to 0.5rem 0.625rem. */
+        padding: 0.5rem 0.625rem;
+    } /* Makes tabs more compact. */
+
+    /* Apply styles to .component-code-toolbar. */
+    .component-code-toolbar {
+        /* Set padding to 0.5rem. */
+        padding: 0.5rem;
+    } /* Reduces toolbar padding. */
+
+    /* Apply styles to .component-preview. */
+    .component-preview {
+        /* Set padding to 1rem. */
+        padding: 1rem;
+    } /* Reduces preview padding. */
+
+} /* End .component-preview. */
 /* Reduced motion: Disables decorative sidebar transition. */
 @media (prefers-reduced-motion: reduce) {
-    .dashboard-sidebar { transition: none; } /* Respects motion preferences. */
+    /* Apply styles to .dashboard-sidebar. */
+    .dashboard-sidebar {
+        /* Set transition to none. */
+        transition: none;
+    } /* Respects motion preferences. */
+
+} /* End .dashboard-sidebar. */
+
+/* Keyboard shortcut to the main content, visible when focused. */
+.skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 1000;
+    padding: 0.75rem 1rem;
+    background: #fff;
+    color: #0f172a;
+    transform: translateY(-200%);
 }
+.skip-link:focus { transform: translateY(0); }
+.component-assets { padding: 1rem; overflow-wrap: anywhere; }
+.component-assets summary { cursor: pointer; }
+.js-library-version { display: block; margin-top: 0.5rem; }

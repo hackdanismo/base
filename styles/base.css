@@ -1,23 +1,26 @@
 /*
  * CSS Base.
  * Base styles within a single CSS stylesheet to aid initial page layout and styling for web pages and web applications.
- * 
+ *
  * Author: Dan Jackson (Hackdanismo).
  * Released under the MIT Licence: https://opensource.org/licenses/MIT
  */
 
 @layer font, layout, headings, copy, flow;
 
+/* Group styles in the font cascade layer. */
 @layer font {
+    /* Apply styles to body. */
     body {
         /* Set the default webfont for the page. */
         font-family: "Darker Grotesque";
-    }
-}
+    } /* End body. */
+} /* End @layer font. */
 
-@layer layout { 
-    /* 
-     * Apply this class to each HTML section element. 
+/* Group styles in the layout cascade layer. */
+@layer layout {
+    /*
+     * Apply this class to each HTML section element.
      * For example: <section class="section"> ... </section>
      */
     .section {
@@ -30,22 +33,23 @@
         * The 8vw part means 8% of the viewport width.
         */
         padding-block: clamp(1rem, 8vw, 2rem);
-    }
+    } /* End .section. */
 
+    /* Apply styles to .section:has(+ .section). */
     .section:has(+ .section) {
         /*
          * Remove bottom padding when another section follows.
          * Ensures that the padding is not duplicated between sections making the gap larger than specified.
          */
         padding-bottom: 0;
-    }
+    } /* End .section:has(+ .section). */
 
-    /* 
-     * Content container. 
+    /*
+     * Content container.
      * Example: <div class="container"> ... </div>
      */
     .container {
-        /* 
+        /*
         * Allow the container to shrink naturally on small screens and remain responsive.
         * The outer edge is consistent as the padding and max-width are baked in.
         * 100% - 2rem: keeps 1rem of space on each side of the container for smaller screen sizes.
@@ -57,34 +61,40 @@
         width: min(100% - 2rem, 1240px);
         /* Center the container horizontally. */
         margin-inline: auto;
-    }
-}
+    } /* End .container. */
+} /* End @layer layout. */
 
+/* Group styles in the headings cascade layer. */
 @layer headings {
+    /* Apply styles to h1, h2, h3, h4, h5, h6. */
     h1, h2, h3, h4, h5, h6 {
         /* Avoid line breaks when headings break onto multiple lines. */
         text-wrap: balance;
         /* Break any long words or unbroken strings so that they do not overflow the parent container. */
         overflow-wrap: break-word;
-    }
-}
+    } /* End h1, h2, h3, h4, h5, h6. */
+} /* End @layer headings. */
 
+/* Group styles in the copy cascade layer. */
 @layer copy {
+    /* Apply styles to p. */
     p {
         /* Display readable, natural-looking text blocks with line breaks. */
         text-wrap: pretty;
         /* Break any long words or unbroken strings so that they do not overflow the parent container. */
         overflow-wrap: break-word;
-    }
+    } /* End p. */
 
+    /* Apply styles to li, figcaption. */
     li, figcaption {
         /* Display readable, natural-looking text blocks with line breaks. */
         text-wrap: pretty;
-    }
-}
+    } /* End li, figcaption. */
+} /* End @layer copy. */
 
-@layer flow { 
-    /* 
+/* Group styles in the flow cascade layer. */
+@layer flow {
+    /*
     * Vertical spacing pattern for content inside of an element.
     * Select every direct child (*).
     * Remove the margin-bottom from every child element for improved spacing.
@@ -98,33 +108,35 @@
     * </div>
     */
     .flow > * {
+        /* Set margin bottom to 0. */
         margin-bottom: 0;
-    }
+    } /* End .flow > *. */
 
-    /* 
+    /*
      * Vertical spacing pattern for content inside of an element.
      * Select every direct child (*).
      * The first child inside the element that has this class will not have the styling applied.
      */
     .flow > * + * {
-        /* 
-        * Apply a top margin to all items inside a container with this class applied, except for the first child. 
+        /*
+        * Apply a top margin to all items inside a container with this class applied, except for the first child.
         * Provides spacing between all items except for the first child element.
         */
         margin-top: 1rem;
-    }
+    } /* End .flow > * + *. */
 
-    /* 
+    /*
     * Apply styles to elements that match the ones listed within the .flow class.
     * The styles are applied to the headings listed in the :where function.
     */
     .flow :where(h1, h2, h3, h4, h5, h6) {
         /* Remove default margin inside of the element with this class. */
         margin: 0;
-    }
+    } /* End .flow :where(h1, h2, h3, h4, h5, h6). */
 
     /* Remove margin from the first paragraph in the flow container if it does not follow a heading element. */
     .flow > p:first-of-type:not(h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p) {
+        /* Set margin top to 0. */
         margin-top: 0;
-    }
-}
+    } /* End .flow > p:first-of-type:not(h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p). */
+} /* End @layer flow. */

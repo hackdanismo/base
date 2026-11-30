@@ -1,12 +1,13 @@
 /*
  * CSS Reset.
  * A lightweight, modern CSS reset for consistent styling across browsers.
- * 
+ *
  * Author: Dan Jackson (Hackdanismo).
  * Released under the MIT Licence: https://opensource.org/licenses/MIT
  */
 
 @layer reset {
+    /* Apply styles to html. */
     html {
         /* Ensure the width and height calculations for each element are predictable. */
         box-sizing: border-box;
@@ -14,10 +15,11 @@
         scrollbar-gutter: stable;
         /* Avoids unexpected text resizing on mobile Safari. */
         -webkit-text-size-adjust: 100%;
-    }
+    } /* End html. */
 
     /* Check the browser accessibility settings. */
     @media (prefers-reduced-motion: no-preference) {
+        /* Apply styles to html. */
         html {
             /*
             * Only apply this property when the user has not applied reduced motion.
@@ -25,18 +27,19 @@
             * e.g. when anchor links are clicked.
             */
             scroll-behavior: smooth;
-        }
-    }
+        } /* End html. */
+    } /* End @media (prefers-reduced-motion: no-preference). */
 
-    /* 
+    /*
     * The universal selector applies styling to all elements.
     * Explicitly targets the ::before and ::after pseudo classes.
     */
     *, *::before, *::after {
         /* Inherit the property settings from the parent element. */
         box-sizing: inherit;
-    }
+    } /* End @layer reset. */
 
+    /* Apply styles to body. */
     body {
         /* Helps to push the page footer to the bottom of the page. */
         display: flex;
@@ -55,19 +58,21 @@
         min-height: 100vh;
         /* Default to using dvh unless not supported. Avoids content being hidden behind UI elements, such as a toolbar. */
         min-height: 100dvh;
-    }
+    } /* End body. */
 
+    /* Apply styles to main. */
     main {
         /* Avoids a floating footer element and helps to push the footer to the bottom of the page. */
         flex: 1;
-    }
+    } /* End main. */
 
     /* This is not strictly needed for modern browsers, but provides support for legacy browsers. */
     article, aside, details, figcaption, footer, header,
+    /* Apply styles to main, menu, nav, section. */
     main, menu, nav, section {
         /* Explicit block display for semantic HTML elements. */
         display: block;
-    }
+    } /* End main, menu, nav, section. */
 
     /* Form elements. */
     input, button, textarea, select, optgroup {
@@ -75,23 +80,27 @@
         font: inherit;
         /* Inherit the color property from the parent element. */
         color: inherit;
-    }
+    } /* End input, button, textarea, select, optgroup. */
 
+    /* Apply styles to button. */
     button {
         /* Set the cursor on the button element. */
         cursor: pointer;
-    }
+    } /* End button. */
 
+    /* Apply styles to button:disabled. */
     button:disabled {
         /* Set the cursor on the button element when the button is disabled. */
         cursor: default;
-    }
+    } /* End button:disabled. */
 
+    /* Apply styles to table. */
     table {
         /* Makes adjacent table cell borders merge into a single border. */
         border-collapse: collapse;
-    }
+    } /* End table. */
 
+    /* Apply styles to img, picture, svg, video. */
     img, picture, svg, video {
         /*
         * Sets images and media to be block elements. By default, these are usually inline-block.
@@ -105,8 +114,9 @@
         * This allows images and media to be responsive.
         */
         max-width: 100%;
-    }
+    } /* End img, picture, svg, video. */
 
+    /* Apply styles to img, video, svg. */
     img, video, svg {
         /*
         * This sets the browser to calculate the height automatically based on the element's width.
@@ -116,10 +126,11 @@
         * This allows the images and videos to be responsive.
         */
         height: auto;
-    }
+    } /* End img, video, svg. */
 
+    /* Apply styles to iframe. */
     iframe {
         /* Remove border from the iFrame element. */
         border: 0;
-    }
-}
+    } /* End iframe. */
+} /* End style rule. */

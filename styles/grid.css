@@ -1,38 +1,42 @@
 /*
  * CSS Grid.
  * A responsive 12-column grid to create structure and layouts for web pages and applications.
- * 
+ *
  * Author: Dan Jackson (Hackdanismo).
  * Released under the MIT Licence: https://opensource.org/licenses/MIT
  */
 
-@layer grid {    
+@layer grid {
+    /* Apply styles to :root. */
     :root {
         /* Set the number of default columns in the grid that are equal width. */
         --grid-columns: 12;
         /* Set the size of the gap between each column. */
         --grid-gap: 1rem;
-    }
-    
+    } /* End :root. */
+
     /*
      * Debug the grid rows using the selector.
      * This helps to see what the grid structure looks like during development.
-     * Set the data-debug attribute to "true" on the <html> element: 
+     * Set the data-debug attribute to "true" on the <html> element:
      * <html data-debug="true"> ... </html>
      */
     [data-debug="true"] .row > * {
         /* Style each grid cell. */
         background: #f8f9fa;
+        /* Set border to 1px solid #dcdfe3. */
         border: 1px solid #dcdfe3;
-        border-radius: 8px; 
+        /* Set border radius to 8px. */
+        border-radius: 8px;
         /* Set optional padding. Remove if not needed. */
         padding: 1rem;
-    }
-    
+    } /* End [data-debug="true"] .row > *. */
+
+    /* Apply styles to .row. */
     .row {
         /* Turn the element into a grid container using CSS Grid. */
         display: grid;
-        /* 
+        /*
          * Create a set of columns, the width is set by the --grid-columns CSS custom property.
          * repeat(): repeat the column pattern multiple times based on the value specified in the custom property.
          * minmax(0, 1fr): each column can shrink as small as 0, otherwise take an equal share of the available space (1fr).
@@ -42,14 +46,15 @@
         gap: var(--grid-gap);
         /* Place automatically positioned grid items by filling each row in sequence. */
         grid-auto-flow: row;
-    }
-    
+    } /* End .row. */
+
     /* Target the last row within the grid */
     .row:not(:last-child) {
         /* Add spacing below a row unless it is the final child of its parent. */
         margin-bottom: var(--grid-gap);
-    }
-    
+    } /* End .row:not(:last-child). */
+
+    /* Apply styles to .row > *. */
     .row > * {
         /*
          * Prevents a column from shrinking and cause horizontal overflow.
@@ -58,8 +63,9 @@
         min-width: 0;
         /* Wrap long, unbroken text to help prevent horizontal overflow. */
         overflow-wrap: break-word;
-    }
-    
+    } /* End .row > *. */
+
+    /* Include :where( in the selector. */
     :where(
         /* Direct child with the class of col */
         .row > .col,
@@ -67,54 +73,90 @@
         .row > [class^="col-"],
         /* Direct child whose class list contains a class starting with col-, but not necessarily first. */
         .row > [class*=" col-"]
+    /* Apply styles to ). */
     ) {
         /* Span the full grid width by default */
         grid-column: 1 / -1;
-    }
-    
+    } /* End ). */
+
     /* Mobile classes. */
     .row > .col-1 { grid-column: span 1; }
+    /* Span 2 grid columns for this width class. */
     .row > .col-2 { grid-column: span 2; }
+    /* Span 3 grid columns for this width class. */
     .row > .col-3 { grid-column: span 3; }
+    /* Span 4 grid columns for this width class. */
     .row > .col-4 { grid-column: span 4; }
+    /* Span 5 grid columns for this width class. */
     .row > .col-5 { grid-column: span 5; }
+    /* Span 6 grid columns for this width class. */
     .row > .col-6 { grid-column: span 6; }
+    /* Span 7 grid columns for this width class. */
     .row > .col-7 { grid-column: span 7; }
+    /* Span 8 grid columns for this width class. */
     .row > .col-8 { grid-column: span 8; }
+    /* Span 9 grid columns for this width class. */
     .row > .col-9 { grid-column: span 9; }
+    /* Span 10 grid columns for this width class. */
     .row > .col-10 { grid-column: span 10; }
+    /* Span 11 grid columns for this width class. */
     .row > .col-11 { grid-column: span 11; }
+    /* Span 12 grid columns for this width class. */
     .row > .col-12 { grid-column: span 12; }
-    
+
     /* Tablet classes. */
     @media (min-width: 768px) {
+        /* Span 1 grid columns for this width class. */
         .row > .col-md-1 { grid-column: span 1; }
+        /* Span 2 grid columns for this width class. */
         .row > .col-md-2 { grid-column: span 2; }
+        /* Span 3 grid columns for this width class. */
         .row > .col-md-3 { grid-column: span 3; }
+        /* Span 4 grid columns for this width class. */
         .row > .col-md-4 { grid-column: span 4; }
+        /* Span 5 grid columns for this width class. */
         .row > .col-md-5 { grid-column: span 5; }
+        /* Span 6 grid columns for this width class. */
         .row > .col-md-6 { grid-column: span 6; }
+        /* Span 7 grid columns for this width class. */
         .row > .col-md-7 { grid-column: span 7; }
+        /* Span 8 grid columns for this width class. */
         .row > .col-md-8 { grid-column: span 8; }
+        /* Span 9 grid columns for this width class. */
         .row > .col-md-9 { grid-column: span 9; }
+        /* Span 10 grid columns for this width class. */
         .row > .col-md-10 { grid-column: span 10; }
+        /* Span 11 grid columns for this width class. */
         .row > .col-md-11 { grid-column: span 11; }
+        /* Span 12 grid columns for this width class. */
         .row > .col-md-12 { grid-column: span 12; }
-    }
-    
+    } /* End @media (min-width: 768px). */
+
     /* Desktop classes. */
     @media (min-width: 1024px) {
+        /* Span 1 grid columns for this width class. */
         .row > .col-lg-1 { grid-column: span 1; }
+        /* Span 2 grid columns for this width class. */
         .row > .col-lg-2 { grid-column: span 2; }
+        /* Span 3 grid columns for this width class. */
         .row > .col-lg-3 { grid-column: span 3; }
+        /* Span 4 grid columns for this width class. */
         .row > .col-lg-4 { grid-column: span 4; }
+        /* Span 5 grid columns for this width class. */
         .row > .col-lg-5 { grid-column: span 5; }
+        /* Span 6 grid columns for this width class. */
         .row > .col-lg-6 { grid-column: span 6; }
+        /* Span 7 grid columns for this width class. */
         .row > .col-lg-7 { grid-column: span 7; }
+        /* Span 8 grid columns for this width class. */
         .row > .col-lg-8 { grid-column: span 8; }
+        /* Span 9 grid columns for this width class. */
         .row > .col-lg-9 { grid-column: span 9; }
+        /* Span 10 grid columns for this width class. */
         .row > .col-lg-10 { grid-column: span 10; }
+        /* Span 11 grid columns for this width class. */
         .row > .col-lg-11 { grid-column: span 11; }
+        /* Span 12 grid columns for this width class. */
         .row > .col-lg-12 { grid-column: span 12; }
-    }
-}
+    } /* End @media (min-width: 1024px). */
+} /* End @layer grid. */

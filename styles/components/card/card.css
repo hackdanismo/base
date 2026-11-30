@@ -1,4 +1,51 @@
+/*
+ * Theme: Card
+ * Component: styles/components/card/card.css
+ *
+ * Set the card styling within this stylesheet file.
+ * The values get passed into the card component to apply styling.
+ */
+
 @layer card {
+    /* Example: <div class="card"> ... </div> */
+    .card {
+        /* Set the default background of each card. */
+        --card-bg: #fff;
+        /* Padding for the content inside of the card. */
+        --card-padding: 1rem;
+        /* Set the border for each card. */
+        --card-border: 0;
+        /* Set the box-shadow to each card. Set the border to be 0 if this is used. */
+        --card-box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        /* Default border radius for each card. */
+        --card-border-radius: 0.5rem;
+    } /* End .card. */
+
+    /* Image styling inside of the card. */
+    .card-image {
+        /* Add spacing below the image before the card content. */
+        --card-image-spacing: 1rem;
+    } /* End .card-image. */
+
+    /* If the card has an image, add the padding to the card content. */
+    .card:has(.card-image) .card-content {
+        /* Add internal spacing back to the content area only. */
+        --card-content-padding: 1rem;
+    } /* End .card:has(.card-image) .card-content. */
+
+    /* Container for content below the main card content e.g. CTA buttons and links. */
+    .card-cta {
+         /* Add vertical spacing between the content and this container. */
+        --card-vertical-cta-spacing: 1rem;
+        /*
+         * Horizontal alignment of the CTA buttons within the card. Defaults to right-aligned.
+         * Left: flex-start
+         * Center: center
+         * Right: flex-end (default)
+         */
+        --card-cta-alignment: flex-end;
+    } /* End .card-cta. */
+
     /* Styling for each individual card. */
     .card {
         /* The card height should be the full height of the parent container. */
@@ -17,10 +64,11 @@
         padding: var(--card-padding, 1rem);
         /* Set the border radius, if required, based on a property value, or default to no border radius at all. */
         border-radius: var(--card-border-radius, 0);
-    }
+    } /* End .card. */
 
     /* Image container. */
     .card-image {
+        height: auto;
         /* Set the image element to behave like a block-level element. */
         display: block;
         /* The image will span the full width of the container. */
@@ -31,7 +79,7 @@
         object-fit: cover;
         /* Add spacing below the image before the card content. */
         margin-bottom: var(--card-image-spacing, 1rem);
-    }
+    } /* End .card-image. */
 
     /* If the card has an image, remove the padding from the card. */
     .card:has(.card-image) {
@@ -39,13 +87,13 @@
         padding: 0;
         /* Hide anything that extends beyound the edges of the card. */
         overflow: hidden;
-    }
+    } /* End .card:has(.card-image). */
 
     /* If the card has an image, add the padding to the card content. */
     .card:has(.card-image) .card-content {
         /* Add internal spacing back to the content area only. */
         padding: var(--card-content-padding, 1rem);
-    }
+    } /* End .card:has(.card-image) .card-content. */
 
     /* Container for the card content. */
     .card-content {
@@ -57,7 +105,7 @@
         display: flex;
         /* Stack the card content from top to bottom. */
         flex-direction: column;
-    }
+    } /* End .card-content. */
 
     /* Target links within the card-content container, except for buttons using the .button class. */
     .card-content a:not(.button) {
@@ -67,16 +115,17 @@
         color: inherit;
         /* Inherit the font set to the parent element/container. */
         font: inherit;
-    }
+    } /* End .card-content a:not(.button). */
 
     /* Target links within the card-content container for the hover state, except for buttons using the .button class. */
     .card-content a:not(.button):hover {
         /* Remove underline from links inside the card on hover. */
         text-decoration: none;
-    }
+    } /* End .card-content a:not(.button):hover. */
 
     /* Container for content below the main card content e.g. CTA buttons and links. */
     .card-cta {
+        /* Set display to flex. */
         display: flex;
         /* Horizontally align the buttons within this container. */
         align-items: center;
@@ -89,27 +138,32 @@
         justify-content: var(--card-cta-alignment, flex-end);
         /* Horizontal gap between multiple buttons. */
         gap: 0.5rem;
+        flex-wrap: wrap;
         /* Push the content of this container to the bottom of the card. */
         margin-top: auto;
         /* Add vertical spacing between the content and this container. */
         padding-top: var(--card-vertical-cta-spacing, 1rem);
-    }
+    } /* End .card-cta. */
 
     /* Apply styling to the card when wrapped inside of a link. */
     a:has(> .card) {
         /* Set as block-level element. */
         display: block;
-    }
+    } /* End a:has(> .card). */
 
     /* Apply styling to the card when wrapped inside of a link. */
     a:has(> .card),
+    /* Set a to has(> .card):visited,. */
     a:has(> .card):visited,
+    /* Set a to has(> .card):hover,. */
     a:has(> .card):hover,
+    /* Set a to has(> .card):focus,. */
     a:has(> .card):focus,
+    /* Apply styles to a:has(> .card):active. */
     a:has(> .card):active {
         /* Inherit the text color to remove the default hyperlink color */
         color: inherit;
         /* Remove the underline from text inside of the card when the card is wrapped inside a link. */
         text-decoration: none;
-    }
-}
+    } /* End a:has(> .card):active. */
+} /* End @layer card. */

@@ -1,30 +1,99 @@
+/*
+ * Theme: Modal
+ * Component: styles/components/modal/modal.css
+ *
+ * Set the modal styling within this stylesheet file.
+ * The values get passed into the modal component to apply styling.
+ */
+
+@layer modal {
+    /* Apply styles to .modal. */
+    .modal {
+        /* Modal width calculation. */
+        --modal-width: min(100% - 2rem, 440px);
+        /* Background color. */
+        --modal-bg: #fff;
+        /* Text color. */
+        --modal-color: #222;
+        /* Set the border for the modal. */
+        --modal-border: none;
+        /* Set if the modal has a border radius for curved borders to be applied. */
+        --modal-border-radius: 0.75rem;
+    } /* End .modal. */
+
+    /* The backdrop that site behind the modal when open. */
+    .modal::backdrop {
+        /* Define the backdrop bg custom property as rgba(0, 0, 0, 0.6). */
+        --backdrop-bg: rgba(0, 0, 0, 0.6);
+        /* Define the backdrop filter custom property as blur(3px). */
+        --backdrop-filter: blur(3px);
+    } /* End .modal::backdrop. */
+
+    /* Modal content section. */
+    .modal-content {
+        /* The vertical gap/spacing between different sections inside of the modal. */
+        --modal-content-gap: 1rem;
+        /* Padding around the content inside of the modal. */
+        --modal-content-padding: 1rem;
+    } /* End .modal-content. */
+
+    /* Modal footer, where CTA buttons and links are usually placed. */
+    .modal-actions {
+        /*
+         * Vertical alignment of the CTA buttons.
+         * flex-start: left
+         * center: center
+         * flex-end: right
+         */
+        --modal-actions-cta-position: flex-end;
+        /* The vertical spacing between each CTA button. */
+        --modal-actions-gap: 0.5rem;
+    } /* End .modal-actions. */
+} /* End @layer modal. */
+
+/* Apply styles to .modal. */
 .modal {
+    /* Set width to var(--modal-width, min(100% - 2rem, 440px)). */
     width: var(--modal-width, min(100% - 2rem, 440px));
+    /* Set max height to calc(100dvh - 2rem). */
     max-height: calc(100dvh - 2rem);
+    /* Set margin to auto. */
     margin: auto;
+    /* Set padding to 0. */
     padding: 0;
+    /* Set border to var(--modal-border, none). */
     border: var(--modal-border, none);
+    /* Set border radius to var(--modal-border-radius, 0.75rem). */
     border-radius: var(--modal-border-radius, 0.75rem);
+    /* Set background to var(--modal-bg, #fff). */
     background: var(--modal-bg, #fff);
+    /* Set color to var(--modal-color, #222). */
     color: var(--modal-color, #222);
+    /* Set box shadow to 0 20px 60px rgba(0, 0, 0, 0.2). */
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
-}
+} /* End .modal. */
 
 /* The backdrop that site behind the modal when open. */
 .modal::backdrop {
+    /* Set background to var(--backdrop-bg, rgba(0, 0, 0, 0.6)). */
     background: var(--backdrop-bg, rgba(0, 0, 0, 0.6));
+    /* Set backdrop filter to var(--backdrop-filter, blur(3px)). */
     backdrop-filter: var(--backdrop-filter, blur(3px));
-}
+} /* End .modal::backdrop. */
 
 /* Container holding the modal title and close button. */
 .modal-header {
+    /* Set display to flex. */
     display: flex;
+    /* Set align items to center. */
     align-items: center;
+    /* Set justify content to space-between. */
     justify-content: space-between;
-}
+} /* End .modal-header. */
 
 /* Modal content section. */
 .modal-content {
+    /* Set display to flex. */
     display: flex;
     /* Stack the content vertically. */
     flex-direction: column;
@@ -32,13 +101,14 @@
     gap: var(--modal-content-gap, 1rem);
     /* Padding around the content inside of the modal. */
     padding: var(--modal-content-padding, 1rem);
-}
+} /* End .modal-content. */
 
 /* Modal footer, where CTA buttons and links are usually placed. */
 .modal-actions {
+    /* Set display to flex. */
     display: flex;
     /* Vertical alignment of the CTA buttons. */
     justify-content: var(--modal-actions-cta-position, flex-end);
     /* The vertical spacing between each CTA button. */
     gap: var(--modal-actions-gap, 0.5rem);
-}
+} /* End .modal-actions. */

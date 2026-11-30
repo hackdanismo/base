@@ -1,10 +1,46 @@
+/*
+ * Theme: Link
+ * Component: styles/components/link/link.css
+ *
+ * Set the link styling within this stylesheet file.
+ * The values get passed into the link component to apply styling.
+ */
+
 @layer link {
-    /* 
+    /* Example: <a href="#" class="link">Link</a> */
+    .link {
+        /* Link color, defaults to inherit. */
+        --link-color: inherit;
+        /* Set if the default link should have an underline. */
+        --link-underline: underline;
+    } /* End .link. */
+
+    /* Button hover state. */
+    .link:hover {
+        /* Removes the underline when the user hovers over a link, as default behavior. */
+        --link-underline: none;
+    } /* End .link:hover. */
+
+    /* Apply styles to .link--slide::after. */
+    .link--slide::after {
+        /* Vertical position of the underline relative to the link text. */
+        --link-slide-underline-position: 2px;
+        /* Set the thickness of the underline. */
+        --link-slide-underline-thickness: 1px;
+        /* Set if the origin should be left or right. */
+        --link-slide-origin: left;
+        /* Transition of the link slide action. */
+        --link-slide-transform: transform 0.35s ease;
+    } /* End .link--slide::after. */
+
+    /*
      * Add class to hyperlinks to apply styling beyond the default.
      * Example: <a href="#" class="link"> ... </a>
      */
     .link {
+        /* Set position to relative. */
         position: relative;
+        /* Set display to inline-block. */
         display: inline-block;
         /* Default underline set for links (not strictly needed, but added anyway). */
         text-decoration: var(--link-underline, underline);
@@ -12,9 +48,9 @@
         cursor: pointer;
         /* Set the link color, defaults to inherit unless a color value is passed. */
         color: var(--link-color, inherit);
-    }
+    } /* End .link. */
 
-    /* 
+    /*
      * Create a link with an underline that slides when hover over.
      * Add class to hyperlinks to apply styling beyond the default.
      * Example: <a href="#" class="link link--slide"> ... </a>
@@ -22,27 +58,35 @@
     .link--slide {
         /* Remove the text underline as this will be replaced by psuedo class. */
         text-decoration: none;
-    }
+    } /* End .link--slide. */
 
     /* Psuedo class that handles the rendering of the sliding underline. */
     .link--slide::after {
+        /* Set content to "". */
         content: "";
+        /* Set position to absolute. */
         position: absolute;
+        /* Set left to 0. */
         left: 0;
         /* Vertical position of the underline relative to the link. */
         bottom: var(--link-slide-underline-position, 2px);
+        /* Set width to 100%. */
         width: 100%;
         /* Set the thickness of the underline. */
         height: var(--link-slide-underline-thickness, 1px);
+        /* Set background color to currentColor. */
         background-color: currentColor;
+        /* Set transform to scaleX(1). */
         transform: scaleX(1);
+        /* Set transform origin to var(--link-slide-origin, left). */
         transform-origin: var(--link-slide-origin, left);
         /* Set the transition. */
         transition: var(--link-slide-transform, transform 0.35s ease);
-    }
+    } /* End .link--slide::after. */
 
     /* Hover state for link to reduce the width of the underline. */
     .link--slide:hover::after {
+        /* Set transform to scaleX(0). */
         transform: scaleX(0);
-    }
-}
+    } /* End .link--slide:hover::after. */
+} /* End @layer link. */

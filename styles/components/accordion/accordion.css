@@ -1,6 +1,72 @@
-/* 
+/*
+ * Theme: Accordion
+ * Component: styles/components/accordion/accordion.css
+ *
+ * Set the accordion styling within this stylesheet file.
+ * The values get passed into the accordion component to apply styling.
+ */
+
+@layer accordion {
+    /* Apply styles to .accordion. */
+    .accordion {
+        /* Define the accordion bg custom property as #fff. */
+        --accordion-bg: #fff;
+        /* Define the accordion border custom property as 1px solid #ddd. */
+        --accordion-border: 1px solid #ddd;
+        /* Define the accordion border radius custom property as 0.625rem. */
+        --accordion-border-radius: 0.625rem;
+    } /* End .accordion. */
+
+    /* Apply styles to .accordion-item. */
+    .accordion-item {
+        /* Define the accordion item border bottom custom property as 1px solid #ddd. */
+        --accordion-item-border-bottom: 1px solid #ddd;
+    } /* End .accordion-item. */
+
+    /* Apply styles to .accordion-header. */
+    .accordion-header {
+        /* Define the accordion header padding custom property as 1.25rem. */
+        --accordion-header-padding: 1.25rem;
+        /* Define the accordion header bg custom property as #fff. */
+        --accordion-header-bg: #fff;
+        /* Define the accordion header spacing custom property as 1rem. */
+        --accordion-header-spacing: 1rem;
+        /* Define the accordion header font size custom property as 1rem. */
+        --accordion-header-font-size: 1rem;
+        /* Define the accordion header font weight custom property as 600. */
+        --accordion-header-font-weight: 600;
+    } /* End .accordion-header. */
+
+    /* Apply styles to .accordion-header:hover. */
+    .accordion-header:hover {
+        /* Define the accordion hover bg custom property as #f9fafb. */
+        --accordion-hover-bg: #f9fafb;
+    } /* End .accordion-header:hover. */
+
+    /* Apply styles to .accordion-header:focus-visible. */
+    .accordion-header:focus-visible {
+        /* Define the accordion outline custom property as 2px solid #2563eb. */
+        --accordion-outline: 2px solid #2563eb;
+    } /* End .accordion-header:focus-visible. */
+
+    /* Apply styles to .accordion-icon. */
+    .accordion-icon {
+        /* Define the accordion icon font size custom property as 1.5rem. */
+        --accordion-icon-font-size: 1.5rem;
+    } /* End .accordion-icon. */
+
+    /* Apply styles to .accordion-content p. */
+    .accordion-content p {
+        /* Define the accordion content padding custom property as 0 1.25rem 1.25rem. */
+        --accordion-content-padding: 0 1.25rem 1.25rem;
+        /* Define the accordion content color custom property as #555. */
+        --accordion-content-color: #555;
+    } /* End .accordion-content p. */
+} /* End @layer accordion. */
+
+/*
  * Accordion container.
- * Selects the main accordion container. 
+ * Selects the main accordion container.
  */
 .accordion {
     /* Centers the accordion horizontally within its parent. */
@@ -13,26 +79,26 @@
     border-radius: var(--accordion-border-radius, 0.625rem);
     /* Hides any content that extends beyond the container's edges. */
     overflow: hidden;
-}
+} /* End .accordion. */
 
-/* 
+/*
  * Accordion items.
- * Selects each individual accordion item. 
+ * Selects each individual accordion item.
  */
 .accordion-item {
     /* Adds a light-gray dividing line below each item. */
     border-bottom: var(--accordion-item-border-bottom, 1px solid #ddd);
-}
+} /* End .accordion-item. */
 
 /* Selects the last accordion item in its parent. */
 .accordion-item:last-child {
     /* Removes the bottom border from the final item. */
     border-bottom: none;
-}
+} /* End .accordion-item:last-child. */
 
-/* 
+/*
  * Accordion header.
- * Selects the clickable header of each accordion item. 
+ * Selects the clickable header of each accordion item.
  */
 .accordion-header {
     /* Makes the header occupy the full width of its container. */
@@ -59,13 +125,13 @@
     font-size: var( --accordion-header-font-size, 1rem);
     /* Makes the header font-weight. */
     font-weight: var(--accordion-header-font-weight, 600);
-}
+} /* End .accordion-header. */
 
 /* Applies styling when the mouse hovers over the header. */
 .accordion-header:hover {
     /* Changes the background on hover. */
     background: var(--accordion-hover-bg, #f9fafb);
-}
+} /* End .accordion-header:hover. */
 
 /* Applies styling when the header has visible keyboard focus. */
 .accordion-header:focus-visible {
@@ -73,11 +139,11 @@
     outline: var(--accordion-outline, 2px solid #2563eb);
     /* Moves the focus outline inward from the element's edge. */
     outline-offset: -2px;
-}
+} /* End .accordion-header:focus-visible. */
 
-/* 
+/*
  * Plus icon.
- * Selects the plus icon displayed inside the accordion header. 
+ * Selects the plus icon displayed inside the accordion header.
  */
 .accordion-icon {
     /* Sets the icon's font size. */
@@ -86,20 +152,20 @@
     font-weight: normal;
     /* Smoothly animates rotation changes the period specified. */
     transition: transform 0.3s ease;
-}
+} /* End .accordion-icon. */
 
-/* 
+/*
  * Rotate plus icon into an "x".
- * Selects the icon when its parent accordion item is active. 
+ * Selects the icon when its parent accordion item is active.
  */
 .accordion-item.active .accordion-icon {
     /* Rotates the plus symbol 45 degrees to make it appear as an X. */
     transform: rotate(45deg);
-}
+} /* End .accordion-item.active .accordion-icon. */
 
-/* 
+/*
  * Collapsed accordion content
- * Selects the content panel of each accordion item. 
+ * Selects the content panel of each accordion item.
  */
 .accordion-content {
     /* Uses CSS Grid to control the content panel's height. */
@@ -108,13 +174,13 @@
     grid-template-rows: 0fr;
     /* Smoothly animates changes to grid row sizes over 0.3 seconds. */
     transition: grid-template-rows 0.3s ease;
-}
+} /* End .accordion-content. */
 
 /* Selects the inner wrapper of an accordion content panel. */
 .accordion-content-inner {
     /* Hides content that extends beyond the wrapper's boundaries. */
     overflow: hidden;
-}
+} /* End .accordion-content-inner. */
 
 /* Selects paragraphs inside the accordion content panel. */
 .accordion-content p {
@@ -126,20 +192,20 @@
     color: var(--accordion-content-color, #555);
     /* Sets the line height to 1.6 times the text's font size. */
     line-height: 1.6;
-}
+} /* End .accordion-content p. */
 
-/* 
+/*
  * Expanded accordion content.
- * Selects the content panel when its parent accordion item is active. 
+ * Selects the content panel when its parent accordion item is active.
  */
 .accordion-item.active .accordion-content {
     /* Expands the grid row to one fractional unit, revealing the content. */
     grid-template-rows: 1fr;
-}
+} /* End .accordion-item.active .accordion-content. */
 
-/* 
+/*
  * Accessibility: Reduce animations.
- * Checks whether the user has requested reduced motion in their device settings. 
+ * Checks whether the user has requested reduced motion in their device settings.
  */
 @media (prefers-reduced-motion: reduce) {
     /* Selects accordion content panels when reduced motion is preferred. */
@@ -148,5 +214,5 @@
     .accordion-icon {
         /* Disables transition animations for better accessibility. */
         transition: none;
-    }
-}
+    } /* End .accordion-icon. */
+} /* End @media (prefers-reduced-motion: reduce). */
